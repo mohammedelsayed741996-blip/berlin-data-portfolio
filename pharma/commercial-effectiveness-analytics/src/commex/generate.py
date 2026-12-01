@@ -105,8 +105,8 @@ def build(seed: int = SEED) -> dict:
     sales = pd.concat(sales, ignore_index=True)
     sales["market_units"] = sales[["velorin_units", "competitor_a_units", "competitor_b_units"]].sum(axis=1)
 
-    truth = {"response_beta": RESPONSE_BETA, "corr_calls_liking": float(np.corrcoef(rate, liking)[0, 1]),
-             "corr_calls_potential": float(np.corrcoef(rate, potential)[0, 1])}
+    truth = {"response_beta": RESPONSE_BETA, "corr_calls_liking": round(float(np.corrcoef(rate, liking)[0, 1]), 6),
+             "corr_calls_potential": round(float(np.corrcoef(rate, potential)[0, 1]), 6)}
     return {"bricks": bricks, "territories": centres, "hcp": hcp, "calls": calls, "sales": sales, "truth": truth}
 
 
