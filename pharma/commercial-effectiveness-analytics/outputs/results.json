@@ -1,0 +1,170 @@
+{
+  "segments": {
+    "A": 882,
+    "B": 1734,
+    "C": 2473,
+    "D": 1111
+  },
+  "call_allocation": [
+    {
+      "segment": "A",
+      "hcps": 882,
+      "patients": 310909,
+      "planned_calls": 10584,
+      "actual_calls": 7033.0,
+      "reached": 877,
+      "share_of_patients": 0.249,
+      "share_of_calls_actual": 0.158,
+      "share_of_calls_plan": 0.308,
+      "reach": 0.994,
+      "calls_per_hcp_actual": 7.974
+    },
+    {
+      "segment": "B",
+      "hcps": 1734,
+      "patients": 426536,
+      "planned_calls": 13872,
+      "actual_calls": 12660.0,
+      "reached": 1723,
+      "share_of_patients": 0.342,
+      "share_of_calls_actual": 0.285,
+      "share_of_calls_plan": 0.404,
+      "reach": 0.994,
+      "calls_per_hcp_actual": 7.301
+    },
+    {
+      "segment": "C",
+      "hcps": 2473,
+      "patients": 393969,
+      "planned_calls": 9892,
+      "actual_calls": 17126.0,
+      "reached": 2444,
+      "share_of_patients": 0.316,
+      "share_of_calls_actual": 0.385,
+      "share_of_calls_plan": 0.288,
+      "reach": 0.988,
+      "calls_per_hcp_actual": 6.925
+    },
+    {
+      "segment": "D",
+      "hcps": 1111,
+      "patients": 114715,
+      "planned_calls": 0,
+      "actual_calls": 7654.0,
+      "reached": 1092,
+      "share_of_patients": 0.092,
+      "share_of_calls_actual": 0.172,
+      "share_of_calls_plan": 0.0,
+      "reach": 0.983,
+      "calls_per_hcp_actual": 6.889
+    }
+  ],
+  "territory": {
+    "workload_cv_before": 0.665,
+    "workload_cv_after": 0.25,
+    "max_min_ratio_before": 18.226,
+    "max_min_ratio_after": 2.07,
+    "over_capacity_before": 6,
+    "over_capacity_after": 6,
+    "mean_km_before": 53.279,
+    "mean_km_after": 73.606,
+    "bricks_moved": 112,
+    "hcps_changing_rep": 2036,
+    "headcount": [
+      {
+        "region": "Nordost",
+        "reps": 6,
+        "workload": 11880.0,
+        "justified_reps": 8,
+        "workload_per_rep": 1980.0,
+        "utilisation": 1.1
+      },
+      {
+        "region": "Nordwest",
+        "reps": 6,
+        "workload": 7564.0,
+        "justified_reps": 5,
+        "workload_per_rep": 1260.67,
+        "utilisation": 0.7
+      },
+      {
+        "region": "Suedost",
+        "reps": 6,
+        "workload": 6236.0,
+        "justified_reps": 5,
+        "workload_per_rep": 1039.33,
+        "utilisation": 0.58
+      },
+      {
+        "region": "Suedwest",
+        "reps": 6,
+        "workload": 8668.0,
+        "justified_reps": 6,
+        "workload_per_rep": 1444.67,
+        "utilisation": 0.8
+      }
+    ],
+    "options": [
+      {
+        "tolerance": 0.05,
+        "bricks_moved": 118,
+        "hcps_changing_rep": 2072,
+        "max_deviation_in_region": 0.033,
+        "mean_km": 74.2
+      },
+      {
+        "tolerance": 0.1,
+        "bricks_moved": 112,
+        "hcps_changing_rep": 2036,
+        "max_deviation_in_region": 0.097,
+        "mean_km": 73.6
+      },
+      {
+        "tolerance": 0.2,
+        "bricks_moved": 105,
+        "hcps_changing_rep": 1955,
+        "max_deviation_in_region": 0.194,
+        "mean_km": 71.6
+      },
+      {
+        "tolerance": 0.3,
+        "bricks_moved": 99,
+        "hcps_changing_rep": 1879,
+        "max_deviation_in_region": 0.277,
+        "mean_km": 70.5
+      }
+    ]
+  },
+  "response": {
+    "pooled_beta": 0.06791,
+    "fe_beta": 0.03469,
+    "fe_se": 0.00086,
+    "observations": 10056,
+    "bricks": 419
+  },
+  "value_per_extra_call_median_eur": 821.0,
+  "llm_baseline": {
+    "clean_notes": {
+      "themen": 0.95,
+      "einwand": 1.0,
+      "naechster_schritt": 1.0,
+      "adoption_ladder_aenderung": 1.0,
+      "all_fields": 0.95,
+      "adverse_events_missed": 0,
+      "notes": 80
+    },
+    "messy_notes": {
+      "themen": 0.1,
+      "einwand": 0.2625,
+      "naechster_schritt": 0.35,
+      "adoption_ladder_aenderung": 0.4375,
+      "all_fields": 0.0,
+      "adverse_events_missed": 18,
+      "notes": 80
+    }
+  },
+  "kpi_last12m": {
+    "share": 0.2184,
+    "growth": 0.472
+  }
+}

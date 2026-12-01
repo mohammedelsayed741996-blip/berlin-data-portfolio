@@ -1,0 +1,23 @@
+// Commercial effectiveness measures. Tables: brick_sales, bricks (with territory), hcp_segmented, calls, dim_month.
+// Relationships: brick_sales[brick_id] -> bricks[brick_id]; hcp_segmented[brick_id] -> bricks[brick_id]; calls[hcp_id] -> hcp_segmented[hcp_id].
+
+Velorin Units = SUM ( brick_sales[velorin_units] )
+Market Units = SUM ( brick_sales[market_units] )
+Market Share % = DIVIDE ( [Velorin Units], [Market Units] )
+Velorin Units PY = CALCULATE ( [Velorin Units], DATEADD ( dim_month[month], -12, MONTH ) )
+Growth % = DIVIDE ( [Velorin Units] - [Velorin Units PY], [Velorin Units PY] )
+Share Change pts = ( [Market Share %] - CALCULATE ( [Market Share %], DATEADD ( dim_month[month], -12, MONTH ) ) ) * 100
+
+Calls = COUNTROWS ( calls )
+F2F Share % = DIVIDE ( CALCULATE ( [Calls], calls[channel] = "face_to_face" ), [Calls] )
+Target HCPs = CALCULATE ( COUNTROWS ( hcp_segmented ), hcp_segmented[segment] IN { "A", "B" } )
+Target HCPs Reached =
+    CALCULATE (
+        DISTINCTCOUNT ( calls[hcp_id] ),
+        hcp_segmented[segment] IN { "A", "B" }
+    )
+Reach AB % = DIVIDE ( [Target HCPs Reached], [Target HCPs] )
+Frequency AB = DIVIDE ( CALCULATE ( [Calls], hcp_segmented[segment] IN { "A", "B" } ), [Target HCPs] )
+Calls on D % = DIVIDE ( CALCULATE ( [Calls], hcp_segmented[segment] = "D" ), [Calls] )
+Planned Calls = SUM ( hcp_segmented[planned_calls_year] )
+Calls vs Plan % = DIVIDE ( [Calls], [Planned Calls] )

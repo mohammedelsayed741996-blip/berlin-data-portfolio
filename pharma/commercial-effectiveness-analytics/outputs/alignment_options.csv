@@ -1,0 +1,5 @@
+tolerance,bricks_moved,hcps_changing_rep,max_deviation_in_region,mean_km
+0.05,118,2072,0.033,74.2
+0.1,112,2036,0.097,73.6
+0.2,105,1955,0.194,71.6
+0.3,99,1879,0.277,70.5
