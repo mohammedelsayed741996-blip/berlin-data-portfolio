@@ -1,0 +1,7 @@
+campaign_id,brand,impressions,billed_clicks,clicks_on_site,billed_eur,orders,sales_net,roas,days_failed_billing_check
+RM-01,Nordhaus,25050.0,1246.0,1184.0,523.32,18.0,653.82,1.25,0.0
+RM-02,Lindgruen,24999.0,2011.0,1902.0,703.85,33.0,1631.34,2.32,0.0
+RM-03,Kopfsteinpflaster,25111.0,1695.0,1610.0,932.25,32.0,1579.33,1.69,0.0
+RM-04,Havelwerk,25080.0,1950.0,1781.0,936.0,27.0,1244.16,1.33,3.0
+RM-05,Morgenrot,24849.0,1450.0,1372.0,435.0,15.0,564.92,1.3,0.0
+RM-06,Feldweg,25107.0,1904.0,1781.0,1142.4,28.0,1410.5,1.23,0.0

@@ -1,0 +1,68 @@
+version: 2
+models:
+  - name: stg_ga4__events
+    description: One flat row per GA4 event, partitioned by day and clustered by event name and user in BigQuery.
+    columns:
+      - name: event_date
+        data_tests: [not_null]
+      - name: event_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [session_start, page_view, view_item, add_to_cart, begin_checkout, purchase, view_promotion, select_promotion]
+  - name: stg_shop__orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: revenue_net
+        data_tests: [at_least_zero]
+  - name: int_sessions
+    description: One row per visit after both session repairs.
+    columns:
+      - name: session_key
+        data_tests: [unique, not_null]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Direct, Organic Search, Email, Paid Search Brand, Paid Search Generic, Paid Shopping, Paid Social, Display, Affiliate]
+  - name: int_order_visits
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_shop__orders'), field: order_id}
+      - name: session_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('int_sessions'), field: session_key}
+  - name: int_touchpoints
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [order_id, position]}
+  - name: fct_sessions
+    columns:
+      - name: session_key
+        data_tests: [unique]
+  - name: fct_attribution
+    description: Credit per order, visit and attribution model, net of VAT, before and after returns.
+    columns:
+      - name: channel
+        data_tests: [not_null]
+      - name: weight
+        data_tests: [at_least_zero]
+  - name: rpt_channel_daily
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [report_date, channel]}
+  - name: rpt_retail_media_daily
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [report_date, campaign_id]}
+  - name: rpt_tracking_health_daily
+    columns:
+      - name: report_date
+        data_tests: [unique, not_null]

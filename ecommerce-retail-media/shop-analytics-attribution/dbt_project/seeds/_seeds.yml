@@ -1,0 +1,10 @@
+version: 2
+seeds:
+  - name: channel_mapping
+    description: Source and medium (lower case, trimmed) to marketing channel. New tags need a row here.
+    config:
+      column_types: {source: string, medium: string, campaign_like: string, channel: string}
+  - name: payment_referrers
+    description: Payment pages that send shoppers back to the shop. They never earn marketing credit.
+    config:
+      column_types: {source: string}

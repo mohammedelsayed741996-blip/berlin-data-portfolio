@@ -1,0 +1,44 @@
+{
+  "events": 829312,
+  "orders": 3448,
+  "visits": 118426,
+  "planted": {
+    "overbilled_clicks": 87,
+    "duplicate_purchase_events": 86,
+    "payment_return_sessions": 839,
+    "misspelled_social_sessions": 8081,
+    "purchases_in_cents": 94,
+    "events_without_session_id": 6558,
+    "internal_sessions": 3000,
+    "test_orders": 12,
+    "late_events": 24932,
+    "orders_without_any_event": 166
+  },
+  "roas_last_click": {
+    "Paid Search Brand": 7.47,
+    "Paid Search Generic": 0.79,
+    "Paid Shopping": 1.67,
+    "Paid Social": 0.47,
+    "Display": 0.57,
+    "Affiliate": 3.02
+  },
+  "roas_true": {
+    "Paid Search Brand": 1.33,
+    "Paid Search Generic": 1.03,
+    "Paid Shopping": 2.38,
+    "Paid Social": 1.74,
+    "Display": 1.2,
+    "Affiliate": 0.93
+  },
+  "misplaced_credit_mean": {
+    "first_click": 0.175,
+    "last_click": 0.45,
+    "last_non_direct": 0.39,
+    "linear": 0.241,
+    "markov": 0.238,
+    "position_based": 0.268,
+    "time_decay": 0.277
+  },
+  "payment_page_order_share": 0.3149,
+  "revenue_not_trackable_share": 0.202
+}

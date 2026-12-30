@@ -1,0 +1,18 @@
+version: 2
+sources:
+  - name: ga4
+    schema: analytics_ga4
+    description: GA4 BigQuery export (nested event_params and items, one table per day in BigQuery).
+    tables:
+      - name: events
+        identifier: "{{ 'events_*' if target.type == 'bigquery' else 'events' }}"
+  - name: shop
+    schema: shop_backend
+    description: Shop database, ad platform costs and the sponsored products ad server.
+    tables:
+      - name: orders
+      - name: order_items
+      - name: products
+      - name: ad_spend
+      - name: rm_campaigns
+      - name: rm_ad_server

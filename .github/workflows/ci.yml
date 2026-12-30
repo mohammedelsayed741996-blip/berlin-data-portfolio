@@ -432,3 +432,57 @@ jobs:
         run: |
           git diff --exit-code -- data/raw ':!*.gz'
           diff <(git show HEAD:./data/raw/crm_calls.csv.gz | gunzip) <(gunzip -c data/raw/crm_calls.csv.gz) > /dev/null
+
+  shop-analytics-attribution:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: ecommerce-retail-media/shop-analytics-attribution
+    env:
+      PYTHONPATH: src
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests (dbt build on DuckDB included)
+        run: python -m pytest -q
+      - name: Run the pipeline and compare with the committed results
+        run: |
+          python -m shop_analytics.pipeline --quick --output ci_outputs
+          diff outputs/attribution_november.csv ci_outputs/attribution_november.csv
+
+  shop-analytics-bigquery-emulator:
+    # Same models as BigQuery SQL, results compared with DuckDB.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ecommerce-retail-media/shop-analytics-attribution
+    env:
+      PYTHONPATH: src
+      EMULATOR: bigquery-emulator_v0.8.1_linux_amd64.tar.gz
+      EMULATOR_SHA256: 8dbe6d3ebe3e8963523bada4a88a012d6a1bbc2ea779fbdc2e31d2e8c8c51c36
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-bigquery.txt
+      - name: Start the emulator
+        run: |
+          curl -fsSL -o "$EMULATOR" "https://github.com/goccy/bigquery-emulator/releases/download/v0.8.1/$EMULATOR"
+          echo "$EMULATOR_SHA256  $EMULATOR" | sha256sum -c -
+          tar xzf "$EMULATOR" bigquery-emulator
+          ./bigquery-emulator --project=shop --port=9050 > emulator.log 2>&1 &
+          for i in $(seq 30); do curl -fs localhost:9050/bigquery/v2/projects/shop/datasets && break; sleep 1; done
+      - name: Build on the emulator and compare
+        run: python scripts/run_on_emulator.py

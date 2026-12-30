@@ -1,0 +1,25 @@
+shop_analytics:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('SHOP_DB', '../workdir/shop.duckdb') }}"
+      threads: 2
+    # Your own Google Cloud project: run `gcloud auth application-default login` first.
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'my-project') }}"
+      dataset: shop_analytics
+      location: EU
+      threads: 4
+      maximum_bytes_billed: 1000000000
+    # Local BigQuery emulator, used by scripts/run_on_emulator.py and CI.
+    emulator:
+      type: bigquery
+      method: oauth-secrets
+      token: local
+      project: shop
+      dataset: shop_analytics
+      api_endpoint: http://127.0.0.1:9051   # relay started by the script
+      threads: 1

@@ -1,0 +1,5 @@
+query,bytes,mb,vs_first
+"Raw GA4 export, no date filter",91977538.0,91.9775,1.0
+"Raw GA4 export, November only",59382293.0,59.3823,0.6456
+"stg_ga4__events, partition filter",41680460.0,41.6805,0.4532
+rpt_channel_daily,11220.0,0.0112,0.0001
